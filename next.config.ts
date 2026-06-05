@@ -1,17 +1,19 @@
 import type { NextConfig } from "next";
-import stencilSSR from '@stencil/ssr/next';
+import stencilSSR from "@stencil/ssr/next";
+import type { StencilSSRWebpackPluginOptions } from "@stencil/ssr/webpack";
 
 const nextConfig: NextConfig = {
-    output: "standalone",
-    webpack: (config) => config
+  output: "standalone",
+  transpilePackages: ["design-system-react"],
 };
 
-export default stencilSSR({
-    module: import('component-library-react'),
-    from: 'component-library-react',
-    hydrateModule: import('component-library/hydrate'),
-    serializeShadowRoot: {
-        'scoped': ['my-counter'],
-        default: 'declarative-shadow-dom',
-    },
-})(nextConfig);
+const stencilSSROptions: StencilSSRWebpackPluginOptions = {
+  module: import("design-system-react"),
+  from: "design-system-react",
+  hydrateModule: import("design-system/hydrate"),
+  serializeShadowRoot: {
+    default: "declarative-shadow-dom",
+  },
+};
+
+export default stencilSSR(stencilSSROptions)(nextConfig);

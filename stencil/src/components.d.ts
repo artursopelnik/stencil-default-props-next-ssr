@@ -7,11 +7,17 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
     interface AppHome {
+        /**
+          * @default 42
+         */
+        "aNumber": number;
+        /**
+          * @default 'this is my default value'
+         */
+        "aString": string;
     }
     interface AppProfile {
         "name": string;
-    }
-    interface AppRoot {
     }
 }
 declare global {
@@ -27,39 +33,45 @@ declare global {
         prototype: HTMLAppProfileElement;
         new (): HTMLAppProfileElement;
     };
-    interface HTMLAppRootElement extends Components.AppRoot, HTMLStencilElement {
-    }
-    var HTMLAppRootElement: {
-        prototype: HTMLAppRootElement;
-        new (): HTMLAppRootElement;
-    };
     interface HTMLElementTagNameMap {
         "app-home": HTMLAppHomeElement;
         "app-profile": HTMLAppProfileElement;
-        "app-root": HTMLAppRootElement;
     }
 }
 declare namespace LocalJSX {
     interface AppHome {
+        /**
+          * @default 42
+         */
+        "aNumber"?: number;
+        /**
+          * @default 'this is my default value'
+         */
+        "aString"?: string;
     }
     interface AppProfile {
         "name"?: string;
     }
-    interface AppRoot {
+
+    interface AppHomeAttributes {
+        "aNumber": number;
+        "aString": string;
     }
+    interface AppProfileAttributes {
+        "name": string;
+    }
+
     interface IntrinsicElements {
-        "app-home": AppHome;
-        "app-profile": AppProfile;
-        "app-root": AppRoot;
+        "app-home": Omit<AppHome, keyof AppHomeAttributes> & { [K in keyof AppHome & keyof AppHomeAttributes]?: AppHome[K] } & { [K in keyof AppHome & keyof AppHomeAttributes as `attr:${K}`]?: AppHomeAttributes[K] } & { [K in keyof AppHome & keyof AppHomeAttributes as `prop:${K}`]?: AppHome[K] };
+        "app-profile": Omit<AppProfile, keyof AppProfileAttributes> & { [K in keyof AppProfile & keyof AppProfileAttributes]?: AppProfile[K] } & { [K in keyof AppProfile & keyof AppProfileAttributes as `attr:${K}`]?: AppProfileAttributes[K] } & { [K in keyof AppProfile & keyof AppProfileAttributes as `prop:${K}`]?: AppProfile[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "app-home": LocalJSX.AppHome & JSXBase.HTMLAttributes<HTMLAppHomeElement>;
-            "app-profile": LocalJSX.AppProfile & JSXBase.HTMLAttributes<HTMLAppProfileElement>;
-            "app-root": LocalJSX.AppRoot & JSXBase.HTMLAttributes<HTMLAppRootElement>;
+            "app-home": LocalJSX.IntrinsicElements["app-home"] & JSXBase.HTMLAttributes<HTMLAppHomeElement>;
+            "app-profile": LocalJSX.IntrinsicElements["app-profile"] & JSXBase.HTMLAttributes<HTMLAppProfileElement>;
         }
     }
 }

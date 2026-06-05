@@ -2,13 +2,19 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": true,
+  "workspaces": ["stencil", "design-system-react"],
   "scripts": {
+    "build:design-system": "npm run build -w design-system && npm run build -w design-system-react",
+    "predev": "npm run build:design-system",
+    "prebuild": "npm run build:design-system",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start --webpack",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "design-system": "*",
+    "design-system-react": "*",
     "next": "16.2.7",
     "react": "19.2.4",
     "react-dom": "19.2.4"

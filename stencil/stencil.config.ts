@@ -1,17 +1,26 @@
 import { Config } from '@stencil/core';
+import { reactOutputTarget } from '@stencil/react-output-target';
 
 // https://stenciljs.com/docs/config
 
 export const config: Config = {
-  globalStyle: 'src/global/app.css',
-  globalScript: 'src/global/app.ts',
+  namespace: 'design-system',
   taskQueue: 'async',
   outputTargets: [
     {
-      type: 'www',
-      // comment the following line to disable service workers in production
-      serviceWorker: null,
-      baseUrl: 'https://myapp.local/',
+      type: 'dist-custom-elements',
+      externalRuntime: false,
+      customElementsExportBehavior: 'single-export-module',
     },
+    {
+      type: 'dist-hydrate-script',
+      dir: 'hydrate',
+    },
+    reactOutputTarget({
+      outDir: '../design-system-react/src',
+      stencilPackageName: 'design-system',
+      hydrateModule: 'design-system/hydrate',
+      clientModule: 'design-system-react',
+    }),
   ],
 };

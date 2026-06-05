@@ -41,3 +41,11 @@ yarn-error.log*
 next-env.d.ts
 
 .idea
+
+# stencil build outputs
+/stencil/components
+/stencil/hydrate
+/stencil/dist
+/stencil/www
+/stencil/loader
+/stencil/src/components.d.ts

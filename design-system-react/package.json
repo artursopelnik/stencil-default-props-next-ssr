@@ -1,0 +1,36 @@
+{
+  "name": "design-system-react",
+  "private": true,
+  "version": "0.0.1",
+  "description": "React wrappers for the design-system Stencil components",
+  "type": "module",
+  "main": "./dist/components.js",
+  "types": "./dist/components.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/components.d.ts",
+      "import": "./dist/components.js",
+      "default": "./dist/components.js"
+    },
+    "./server": {
+      "types": "./dist/components.server.d.ts",
+      "import": "./dist/components.server.js",
+      "default": "./dist/components.server.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "dependencies": {
+    "@stencil/react-output-target": "^1.5.3",
+    "design-system": "*"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}
